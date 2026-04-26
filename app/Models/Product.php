@@ -24,6 +24,6 @@ class Product extends Model
 
     public function category()
     {
-        return $this->hasMany(Category::class, 'product_id');
+        return $this->belongsTo(Category::class, 'product_id');
     }
 }

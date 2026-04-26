@@ -2,23 +2,35 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
+use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Gate;
 
-class AppServiceProvider extends ServiceProvider
+use App\Models\Product;
+use App\Policies\ProductPolicy;
+
+class AuthServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Mapping Policy
      */
-    public function register(): void
-    {
-        //
-    }
+    protected $policies = [
+        Product::class => ProductPolicy::class,
+    ];
 
     /**
-     * Bootstrap any application services.
+     * Register services
      */
     public function boot(): void
     {
-        //
+        $this->registerPolicies();
+
+        // ✅ Gate export-product
+        Gate::define('export-product', function ($user) {
+            return $user->role === 'admin';
+        });
+
+         Gate::define('isAdmin', function ($user) {
+            return strtolower($user->role) === 'admin';
+        });
     }
 }

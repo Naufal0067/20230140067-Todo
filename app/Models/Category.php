@@ -4,19 +4,21 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Product;
 
 class Category extends Model
 {
     use HasFactory;
+
     protected $table = 'category';
 
     protected $fillable = [
-        'name',
-        'product_id'
+        'name'
     ];
 
-    public function product()
+    // ✅ Relasi: 1 Category punya banyak Product
+    public function products()
     {
-        return $this->belongsTo(product::class, 'product_id');
+        return $this->hasMany(Product::class, 'category_id');
     }
 }
